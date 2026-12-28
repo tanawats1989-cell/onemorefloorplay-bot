@@ -29,7 +29,7 @@ jobs:
       - name: Run Farm Script
         env:
           GAME_STORAGE_STATE: ${{ secrets.GAME_STORAGE_STATE }}
-          STAY_SECONDS: '18000'
+          STAY_SECONDS: '60'
         run: python farm.py
 
       - name: Upload Screenshots Only
