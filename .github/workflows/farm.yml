@@ -1,21 +1,18 @@
 name: Auto Farm One More Floor
 
 on:
-  schedule:
-    # เริ่มรอบใหม่ทุกๆ 5 ชั่วโมง (00:00, 05:00, 10:00, 15:00, 20:00 UTC)
-    - cron: '0 */5 * * *'
-  workflow_dispatch: # ปุ่มกดรันด้วยตัวเองไว้เทสต์
+  # เริ่มทำงานเมื่อผู้ใช้กด Run workflow เท่านั้น
+  workflow_dispatch:
 
 jobs:
   farm:
     runs-on: ubuntu-latest
     timeout-minutes: 340
-    # ย้าย concurrency เข้ามาไว้ข้างใน job เพื่อให้รู้จัก matrix.account
     concurrency:
       group: onemorefloorplay-farm-${{ matrix.account }}
       cancel-in-progress: false
     strategy:
-      fail-fast: false # ถ้าบัญชีหนึ่งล่ม อีกบัญชีจะยังรันต่อจนจบ
+      fail-fast: false
       matrix:
         include:
           - account: acc1
