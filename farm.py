@@ -25,17 +25,19 @@ def run():
 
             page = context.new_page()
             print(f"กำลังเปิดเกม: {GAME_URL}")
-            page.goto(GAME_URL, wait_until="networkidle", timeout=60000)
 
-            # รอให้เกมโหลดเสร็จ 5 วินาที แล้วถ่ายรูปตอนเข้า
-            time.sleep(5)
+            # เกมที่มีการเชื่อมต่อค้างไว้อาจไม่เข้าสู่ networkidle
+            # จึงรอแค่ DOM พร้อม แล้วให้เวลาตัวเกมโหลดต่อเอง
+            page.goto(GAME_URL, wait_until="domcontentloaded", timeout=120000)
+            time.sleep(10)
+
+            print(f"เปิดหน้าเกมแล้ว: {page.url}")
             page.screenshot(path="start.png")
 
-            # ปล่อยให้เกมรันตามเวลาที่ตั้งไว้
             print(f"เปิดเกมทิ้งไว้ {STAY_SECONDS} วินาที...")
             time.sleep(STAY_SECONDS)
 
-            # รอเพิ่มอีก 5 วินาที เผื่อเกมทำ Auto-save รอบสุดท้าย
+            # เผื่อเวลาให้เกมบันทึกข้อมูลก่อนถ่ายภาพสุดท้าย
             time.sleep(5)
             page.screenshot(path="end.png")
             print("จบการทำงานรอบนี้เรียบร้อย")
